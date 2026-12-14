@@ -1,3 +1,25 @@
+# Multi-GPU dashboard for Windows
+
+Run **gpu_dashboard/Start-GPUs.bat** from this branch after installing Llama GUI
+and its CUDA backend. The launcher uses the installed copy in %USERPROFILE%\LLama-GUI
+by default. Set LLAMA_GUI_ROOT for another installation. Tested with upstream 4ef4892.
+See [setup instructions](gpu_dashboard/README.txt) for Intel Arc A750 Vulkan setup.
+
+Select one or more GPUs and click **Launch selected**. One local browser tab
+shows all selected devices. Click **Models** on a card, select a model below,
+then click **Start**. Switch between cards to use Configure or Chat. Each
+worker keeps its own settings and conversation. **Stop** ends only that
+worker's active process. Shut down each worker from its GUI to exit.
+
+VRAM is device-wide. NVIDIA readings use nvidia-smi and Intel readings estimate
+used memory from the Vulkan budget. Tokens per second is the average decode
+rate since server start, shown after generation when metrics are available.
+The dashboard URL changes each launch and is also printed in the console.
+Keep it private. This fork adds a Windows launcher and leaves single-server
+startup unchanged.
+
+---
+
 <h1 align="center">Llama GUI</h1>
 
 <p align="center">
